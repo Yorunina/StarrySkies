@@ -13,8 +13,8 @@ public record HugePlantDecoratorConfig(BlockState block, BlockState firstBlock, 
 	public static final Codec<HugePlantDecoratorConfig> CODEC = RecordCodecBuilder.create(
 			instance -> instance.group(
 					BlockState.CODEC.fieldOf("block").forGetter(decorator -> decorator.block),
-					BlockState.CODEC.lenientOptionalFieldOf("first_block").forGetter(decorator -> Optional.ofNullable(decorator.firstBlock)),
-					BlockState.CODEC.lenientOptionalFieldOf("last_block").forGetter(decorator -> Optional.ofNullable(decorator.lastBlock)),
+					BlockState.CODEC.optionalFieldOf("first_block").forGetter(decorator -> Optional.ofNullable(decorator.firstBlock)),
+					BlockState.CODEC.optionalFieldOf("last_block").forGetter(decorator -> Optional.ofNullable(decorator.lastBlock)),
 					Codec.FLOAT.fieldOf("chance").forGetter(decorator -> decorator.chance),
 					Codec.INT.fieldOf("min_height").forGetter(decorator -> decorator.minHeight),
 					Codec.INT.fieldOf("max_height").forGetter(decorator -> decorator.maxHeight)

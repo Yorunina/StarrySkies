@@ -4,27 +4,27 @@ import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 import de.dafuqs.starryskies.*;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.*;
 import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.entity.EntityType;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
 public class SphereConfig {
 	
 	public static final MapCodec<SphereConfig> CONFIG_CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-			FloatProviders.codec(1.0F, 64.0F).fieldOf("size").forGetter(sphereConfig -> sphereConfig.size),
+			FloatProvider.codec(1.0F, 96.0F).fieldOf("size").forGetter(sphereConfig -> sphereConfig.size),
 			Codec.unboundedMap(ConfiguredSphereDecorator.REGISTRY_CODEC, Codec.FLOAT).fieldOf("decorators").forGetter(sphereConfig -> sphereConfig.decorators),
 			SphereEntitySpawnDefinition.CODEC.listOf().fieldOf("spawns").forGetter(sphereConfig -> sphereConfig.spawns),
 			Generation.CODEC.optionalFieldOf("generation").forGetter(sphereConfig -> Optional.ofNullable(sphereConfig.generation))
 	).apply(instance, (size, decorators, spawns, generation) -> new SphereConfig(size, decorators, spawns, generation.orElse(null))));
 	
-	public record Generation(Identifier group, float weight) {
+	public record Generation(ResourceLocation group, float weight) {
 		public static final Codec<Generation> CODEC = RecordCodecBuilder.create(
 				instance -> instance.group(
-						Identifier.CODEC.fieldOf("group").forGetter(Generation::group),
+						ResourceLocation.CODEC.fieldOf("group").forGetter(Generation::group),
 						Codec.FLOAT.fieldOf("weight").forGetter(Generation::weight)
 				).apply(instance, Generation::new)
 		);
@@ -33,9 +33,9 @@ public class SphereConfig {
 	public final FloatProvider size;
 	public final Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators;
 	public final List<SphereEntitySpawnDefinition> spawns;
-	public final @Nullable Generation generation;
+	public final Generation generation;
 
-	public SphereConfig(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation) {
+	public SphereConfig(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation) {
 		this.size = size;
 		this.decorators = decorators;
 		this.spawns = spawns;

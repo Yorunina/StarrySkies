@@ -8,7 +8,7 @@ import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.MultifaceSpreadeableBlock;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.levelgen.feature.configurations.MultifaceGrowthConfiguration;
 
 public class MultifaceGrowthDecoratorConfig implements SphereDecoratorConfig {
@@ -25,7 +25,7 @@ public class MultifaceGrowthDecoratorConfig implements SphereDecoratorConfig {
 	public final float chance;
 
 	public MultifaceGrowthDecoratorConfig(Block block, HolderSet<Block> placeableOn, float chance) {
-		this.featureConfig = new MultifaceGrowthConfiguration((MultifaceSpreadeableBlock) block, 20, false, true, true, 0.5F, placeableOn);
+		this.featureConfig = new MultifaceGrowthConfiguration((MultifaceBlock) block, 20, false, true, true, 0.5F, placeableOn);
 		this.chance = chance;
 	}
 }

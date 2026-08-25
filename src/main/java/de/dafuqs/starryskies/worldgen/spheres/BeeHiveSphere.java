@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -38,9 +38,9 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 		
 		public static final Codec<BeeHiveSphere.Config> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
-				IntProviders.POSITIVE_CODEC.fieldOf("flower_ring_radius").forGetter((config) -> config.shellThickness),
-				IntProviders.POSITIVE_CODEC.fieldOf("flower_ring_spacing").forGetter((config) -> config.shellThickness),
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
+				IntProvider.POSITIVE_CODEC.fieldOf("flower_ring_radius").forGetter((config) -> config.shellThickness),
+				IntProvider.POSITIVE_CODEC.fieldOf("flower_ring_spacing").forGetter((config) -> config.shellThickness),
 				ExtraCodecs.POSITIVE_FLOAT.fieldOf("bee_nest_chance").forGetter((config) -> config.beeNestChance)
 		).apply(instance, (sphereConfig, shellThickness, flowerRingRadius, flowerRingSpacing, beeNestChance) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, shellThickness, flowerRingRadius, flowerRingSpacing, beeNestChance)));
 		
@@ -49,7 +49,7 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 		protected final IntProvider flowerRingSpacing;
 		protected final float beeNestChance;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, IntProvider shellThickness, IntProvider flowerRingRadius, IntProvider flowerRingSpacing, float beeNestChance) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, IntProvider shellThickness, IntProvider flowerRingRadius, IntProvider flowerRingSpacing, float beeNestChance) {
 			super(size, decorators, spawns, generation);
 			this.shellThickness = shellThickness;
 			this.flowerRingRadius = flowerRingRadius;
@@ -77,8 +77,8 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -108,7 +108,7 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 						
 						if (d == 0) {
 							// bee hive in center
-							chunk.setBlockState(currBlockPos, beeHiveBlockState);
+							chunk.setBlockState(currBlockPos, beeHiveBlockState, false);
 							BeehiveBlockEntity beehiveBlockEntity = new BeehiveBlockEntity(currBlockPos, beeHiveBlockState);
 							addBees(beehiveBlockEntity);
 							chunk.setBlockEntity(beehiveBlockEntity);
@@ -116,9 +116,9 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 							// core
 							int r = random.nextInt((int) Math.ceil(coreDistance / 3F)); // way more honey in the middle
 							if (coreDistance - r <= d) {
-								chunk.setBlockState(currBlockPos, Blocks.HONEY_BLOCK.defaultBlockState());
+								chunk.setBlockState(currBlockPos, Blocks.HONEY_BLOCK.defaultBlockState(), false);
 							} else {
-								chunk.setBlockState(currBlockPos, Blocks.AIR.defaultBlockState());
+								chunk.setBlockState(currBlockPos, Blocks.AIR.defaultBlockState(), false);
 							}
 						} else if (d <= shellDistance) {
 							if (y2 - y == 0 && random.nextFloat() < beeNestChance) {
@@ -151,10 +151,10 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 								// is the block the potential beehive facing to the outside of the sphere?
 								float dist2 = Math.round(Support.getDistance(new BlockPos(x2, y2, z2).relative(direction), spherePos));
 								if (dist2 > this.radius) {
-									chunk.setBlockState(currBlockPos, Blocks.HONEYCOMB_BLOCK.defaultBlockState());
+									chunk.setBlockState(currBlockPos, Blocks.HONEYCOMB_BLOCK.defaultBlockState(), false);
 								} else {
 									BlockState blockState = Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.FACING, direction);
-									chunk.setBlockState(currBlockPos, blockState);
+									chunk.setBlockState(currBlockPos, blockState, false);
 									
 									// set and save the blockentity
 									BeehiveBlockEntity outerBeehiveBlockEntity = new BeehiveBlockEntity(currBlockPos, blockState);
@@ -164,20 +164,20 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 							} else {
 								// shell
 								if (random.nextInt(10) == 0) {
-									chunk.setBlockState(currBlockPos, Blocks.HONEY_BLOCK.defaultBlockState());
+									chunk.setBlockState(currBlockPos, Blocks.HONEY_BLOCK.defaultBlockState(), false);
 								} else {
-									chunk.setBlockState(currBlockPos, Blocks.HONEYCOMB_BLOCK.defaultBlockState());
+									chunk.setBlockState(currBlockPos, Blocks.HONEYCOMB_BLOCK.defaultBlockState(), false);
 								}
 							}
 						} else if (y - y2 == 0 && d > startRingDistance && d <= endRingDistance) {
-							chunk.setBlockState(currBlockPos, Blocks.GRASS_BLOCK.defaultBlockState());
+							chunk.setBlockState(currBlockPos, Blocks.GRASS_BLOCK.defaultBlockState(), false);
 							int rand = random.nextInt(4);
 							if (rand == 0) {
-								chunk.setBlockState(currBlockPos.above(), getRandomFlower(random));
+								chunk.setBlockState(currBlockPos.above(), getRandomFlower(random), false);
 							} else if (rand == 1) {
 								BlockState randomTallFlower = getRandomTallFlower(random);
-								chunk.setBlockState(currBlockPos.above(), randomTallFlower.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-								chunk.setBlockState(currBlockPos.above(2), randomTallFlower.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER));
+								chunk.setBlockState(currBlockPos.above(), randomTallFlower.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER), false);
+								chunk.setBlockState(currBlockPos.above(2), randomTallFlower.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER), false);
 							}
 						}
 					}
@@ -196,13 +196,15 @@ public class BeeHiveSphere extends Sphere<BeeHiveSphere.Config> {
 		protected void addBees(BeehiveBlockEntity beeHive) {
 			int beeCount = 2 + random.nextInt(2);
 			for (int j = 0; j < beeCount; ++j) {
-				beeHive.storeBee(getBee());
+				beeHive.storeBee(getBee(), random.nextInt(600), false);
 			}
 		}
 		
 		
-		public BeehiveBlockEntity.Occupant getBee() {
-			return BeehiveBlockEntity.Occupant.create(random.nextInt(599));
+		public net.minecraft.nbt.CompoundTag getBee() {
+			net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+			tag.putString("id", "minecraft:bee");
+			return tag;
 		}
 		
 		@Override

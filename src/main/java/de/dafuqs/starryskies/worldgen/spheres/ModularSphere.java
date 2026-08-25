@@ -13,7 +13,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -47,7 +47,7 @@ public class ModularSphere extends Sphere<ModularSphere.Config> {
 		protected final SphereStateProvider topBlock;
 		protected final SphereStateProvider bottomBlock;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider mainBlock, @Nullable SphereStateProvider topBlock, @Nullable SphereStateProvider bottomBlock) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider mainBlock, SphereStateProvider topBlock, SphereStateProvider bottomBlock) {
 			super(size, decorators, spawns, generation);
 			this.mainBlock = mainBlock;
 			this.topBlock = topBlock;
@@ -72,8 +72,8 @@ public class ModularSphere extends Sphere<ModularSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -95,11 +95,11 @@ public class ModularSphere extends Sphere<ModularSphere.Config> {
 						currBlockPos.set(x2, y2, z2);
 						
 						if (this.bottomBlock != null && isBottomBlock(d, x2, y2, z2)) {
-							chunk.setBlockState(currBlockPos, this.bottomBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.bottomBlock.getState(random, currBlockPos), false);
 						} else if (this.topBlock != null && isTopBlock(d, x2, y2, z2)) {
-							chunk.setBlockState(currBlockPos, this.topBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.topBlock.getState(random, currBlockPos), false);
 						} else {
-							chunk.setBlockState(currBlockPos, this.mainBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.mainBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

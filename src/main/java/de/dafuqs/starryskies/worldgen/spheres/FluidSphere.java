@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -35,10 +35,10 @@ public class FluidSphere extends Sphere<FluidSphere.Config> {
 		public static final Codec<FluidSphere.Config> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
 				SphereStateProvider.CODEC.fieldOf("shell_block").forGetter((config) -> config.shellBlock),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
 				BlockState.CODEC.fieldOf("fluid_block").forGetter((config) -> config.fluidBlock),
-				FloatProviders.codec(0.0F, 1.0F).fieldOf("fluid_fill_percent").forGetter((config) -> config.fillPercent),
-				ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("hole_in_bottom_chance").forGetter((config) -> config.holeInBottomChance)
+				FloatProvider.codec(0.0F, 1.0F).fieldOf("fluid_fill_percent").forGetter((config) -> config.fillPercent),
+				Codec.floatRange(0.0F, 1.0F).fieldOf("hole_in_bottom_chance").forGetter((config) -> config.holeInBottomChance)
 		).apply(instance, (sphereConfig, shellBlock, shellThickness, fluidBlock, fillAmount, holeInBottom) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, shellBlock, shellThickness, fluidBlock, fillAmount, holeInBottom)));
 		
 		protected final SphereStateProvider shellBlock;
@@ -47,7 +47,7 @@ public class FluidSphere extends Sphere<FluidSphere.Config> {
 		protected final FloatProvider fillPercent;
 		protected final float holeInBottomChance;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider shellBlock, IntProvider shellThickness, BlockState fluidBlock, FloatProvider fillPercent, float holeInBottomChance) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider shellBlock, IntProvider shellThickness, BlockState fluidBlock, FloatProvider fillPercent, float holeInBottomChance) {
 			super(size, decorators, spawns, generation);
 			this.shellBlock = shellBlock;
 			this.shellThickness = shellThickness;
@@ -80,8 +80,8 @@ public class FluidSphere extends Sphere<FluidSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -106,16 +106,16 @@ public class FluidSphere extends Sphere<FluidSphere.Config> {
 						currBlockPos.set(x2, y2, z2);
 						
 						if (this.holeInBottom && (x - x2) == 0 && (z - z2) == 0 && (y - y2 + 1) >= liquidRadius) {
-							chunk.setBlockState(new BlockPos(currBlockPos), this.fluidBlock);
+							chunk.setBlockState(new BlockPos(currBlockPos), this.fluidBlock, false);
 							chunk.markPosForPostprocessing(currBlockPos); // making it drip down after generation
 						} else if (d <= liquidRadius) {
 							if (y2 <= maxLiquidY) {
-								chunk.setBlockState(currBlockPos, this.fluidBlock);
+								chunk.setBlockState(currBlockPos, this.fluidBlock, false);
 							} else {
-								chunk.setBlockState(currBlockPos, CAVE_AIR);
+								chunk.setBlockState(currBlockPos, CAVE_AIR, false);
 							}
 						} else {
-							chunk.setBlockState(currBlockPos, this.shellBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.shellBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

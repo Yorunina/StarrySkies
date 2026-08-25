@@ -10,7 +10,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:armadillo_spawn_egg"
+          "name": "minecraft:wolf_spawn_egg"
         },
         {
           "type": "minecraft:item",
@@ -30,11 +30,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bogged_spawn_egg"
+          "name": "minecraft:zombie_spawn_egg"
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:breeze_spawn_egg"
+          "name": "minecraft:vex_spawn_egg"
         },
         {
           "type": "minecraft:item",
@@ -321,6 +321,5 @@
         }
       ]
     }
-  ],
-  "random_sequence": "starry_skies:chests/spawn_eggs"
+  ]
 }

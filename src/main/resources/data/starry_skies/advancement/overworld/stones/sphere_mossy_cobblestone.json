@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:mossy_cobblestone"
+      "item": "minecraft:mossy_cobblestone"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_mossy_cobblestone.title"

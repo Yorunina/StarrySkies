@@ -1,59 +1,66 @@
 package de.dafuqs.starryskies.data_loaders;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import de.dafuqs.starryskies.*;
-import it.unimi.dsi.fastutil.objects.*;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import de.dafuqs.starryskies.StarrySkies;
+import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.*;
-import net.minecraft.server.packs.resources.*;
-import net.minecraft.util.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.NonNull;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
-public class UniqueBlockGroupDataLoader extends SimpleJsonResourceReloadListener<UniqueBlockGroupDataLoader.Entry> implements PreparableReloadListener {
-	
+public class UniqueBlockGroupDataLoader extends SimpleJsonResourceReloadListener {
+
 	public static final String LOCATION = "starry_skies/unique_block_group";
-	public static final Identifier ID = StarrySkies.id(LOCATION);
+	public static final ResourceLocation ID = StarrySkies.id(LOCATION);
 	public static final UniqueBlockGroupDataLoader INSTANCE = new UniqueBlockGroupDataLoader();
-	
+
 	protected static final Map<String, Block> GROUPS = new Object2ObjectArrayMap<>();
-	
-	public record Entry(String group, List<Identifier> blockIDs) {
+
+	public record Entry(String group, List<ResourceLocation> blockIDs) {
 		public static final Codec<Entry> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
 				Codec.STRING.fieldOf("group").forGetter(Entry::group),
-				Identifier.CODEC.listOf().fieldOf("blocks").forGetter(Entry::blockIDs)
+				ResourceLocation.CODEC.listOf().fieldOf("blocks").forGetter(Entry::blockIDs)
 		).apply(instance, Entry::new));
 	}
-	
+
 	private UniqueBlockGroupDataLoader() {
-		super(Entry.CODEC, FileToIdConverter.json(LOCATION));
+		super(new Gson(), LOCATION);
 	}
-	
+
 	@Override
-	protected void apply(Map<Identifier, Entry> prepared, @NonNull ResourceManager manager, @NonNull ProfilerFiller profiler) {
-		for (Map.Entry<Identifier, Entry> entry : prepared.entrySet()) {
-			String groupName = entry.getValue().group;
-			if (GROUPS.containsKey(groupName)) {
-				return;
-			}
-			
-			for (Identifier blockId : entry.getValue().blockIDs) {
-				Optional<Block> optionalBlock = BuiltInRegistries.BLOCK.getOptional(blockId);
-				optionalBlock.ifPresent(block -> GROUPS.put(groupName, block));
-				return;
-			}
+	protected void apply(Map<ResourceLocation, JsonElement> prepared, ResourceManager manager, ProfilerFiller profiler) {
+		GROUPS.clear();
+		for (Map.Entry<ResourceLocation, JsonElement> entry : prepared.entrySet()) {
+			Entry.CODEC.parse(JsonOps.INSTANCE, entry.getValue())
+					.resultOrPartial(StarrySkies.LOGGER::error)
+					.ifPresent(value -> {
+						for (ResourceLocation blockId : value.blockIDs()) {
+							if (BuiltInRegistries.BLOCK.containsKey(blockId)) {
+								GROUPS.putIfAbsent(value.group(), BuiltInRegistries.BLOCK.get(blockId));
+								break;
+							}
+						}
+					});
 		}
 	}
-	
+
 	public Block get(String id) {
 		return GROUPS.get(id);
 	}
-	
+
 	public BlockState getEntry(String group, RandomSource random) {
 		Block block = UniqueBlockGroupDataLoader.INSTANCE.get(group);
 		if (block == null) {
@@ -63,5 +70,5 @@ public class UniqueBlockGroupDataLoader extends SimpleJsonResourceReloadListener
 		}
 		return block.defaultBlockState();
 	}
-	
+
 }

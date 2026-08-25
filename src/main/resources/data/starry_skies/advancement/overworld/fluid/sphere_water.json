@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:water_bucket"
+      "item": "minecraft:water_bucket"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_water.title"

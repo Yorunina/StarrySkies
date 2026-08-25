@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:powder_snow_bucket"
+      "item": "minecraft:powder_snow_bucket"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_powder_snow.title"

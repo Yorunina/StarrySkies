@@ -13,7 +13,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -36,14 +36,14 @@ public class CoreSphere extends Sphere<CoreSphere.Config> {
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
 				SphereStateProvider.CODEC.fieldOf("main_block").forGetter((config) -> config.mainBlock),
 				SphereStateProvider.CODEC.fieldOf("core_block").forGetter((config) -> config.coreBlock),
-				FloatProviders.codec(1.0F, 32.0F).fieldOf("core_radius").forGetter((config) -> config.coreRadius)
+				FloatProvider.codec(1.0F, 32.0F).fieldOf("core_radius").forGetter((config) -> config.coreRadius)
 		).apply(instance, (sphereConfig, mainBlock, coreBlock, shellThickness) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, mainBlock, coreBlock, shellThickness)));
 		
 		protected final SphereStateProvider mainBlock;
 		protected final SphereStateProvider coreBlock;
 		protected final FloatProvider coreRadius;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider coreBlock, SphereStateProvider mainBlock, FloatProvider coreRadius) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider coreBlock, SphereStateProvider mainBlock, FloatProvider coreRadius) {
 			super(size, decorators, spawns, generation);
 			this.coreBlock = coreBlock;
 			this.mainBlock = mainBlock;
@@ -68,8 +68,8 @@ public class CoreSphere extends Sphere<CoreSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -91,9 +91,9 @@ public class CoreSphere extends Sphere<CoreSphere.Config> {
 						currBlockPos.set(x2, y2, z2);
 						
 						if (d < this.coreRadius) {
-							chunk.setBlockState(currBlockPos, this.coreBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.coreBlock.getState(random, currBlockPos), false);
 						} else {
-							chunk.setBlockState(currBlockPos, this.mainBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.mainBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

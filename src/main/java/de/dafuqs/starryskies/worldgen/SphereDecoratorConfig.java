@@ -9,7 +9,7 @@ public interface SphereDecoratorConfig {
 	class DefaultSphereDecoratorConfig implements SphereDecoratorConfig {
 
 		public static final DefaultSphereDecoratorConfig INSTANCE = new DefaultSphereDecoratorConfig();
-		public static final Codec<DefaultSphereDecoratorConfig> CODEC = MapCodec.unitCodec(() -> INSTANCE);
+		public static final Codec<DefaultSphereDecoratorConfig> CODEC = MapCodec.unit(() -> INSTANCE).codec();
 
 		public DefaultSphereDecoratorConfig() {
 		}

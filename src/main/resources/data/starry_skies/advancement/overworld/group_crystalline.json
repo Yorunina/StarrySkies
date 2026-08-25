@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:iron_block"
+      "item": "minecraft:iron_block"
     },
     "title": {
       "translate": "advancements.starry_skies.group_crystalline.title"

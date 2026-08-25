@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -39,14 +39,14 @@ public class OceanMonumentSphere extends Sphere<OceanMonumentSphere.Config> {
 		
 		public static final Codec<OceanMonumentSphere.Config> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
-				FloatProviders.codec(1.0F, 32.0F).fieldOf("core_radius").forGetter((config) -> config.coreRadius),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
+				FloatProvider.codec(1.0F, 32.0F).fieldOf("core_radius").forGetter((config) -> config.coreRadius),
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
 		).apply(instance, (sphereConfig, coreRadius, shellThickness) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, coreRadius, shellThickness)));
 		
 		protected final FloatProvider coreRadius;
 		protected final IntProvider shellThickness;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, FloatProvider coreRadius, IntProvider shellThickness) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, FloatProvider coreRadius, IntProvider shellThickness) {
 			super(size, decorators, spawns, generation);
 			this.coreRadius = coreRadius;
 			this.shellThickness = shellThickness;
@@ -67,8 +67,8 @@ public class OceanMonumentSphere extends Sphere<OceanMonumentSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -92,30 +92,30 @@ public class OceanMonumentSphere extends Sphere<OceanMonumentSphere.Config> {
 						currBlockPos.set(x2, y2, z2);
 						
 						if (d <= this.coreRadius) {
-							chunk.setBlockState(currBlockPos, TREASURE);
+							chunk.setBlockState(currBlockPos, TREASURE, false);
 						} else if (d < coreRadius + 3) {
-							chunk.setBlockState(currBlockPos, WATER);
+							chunk.setBlockState(currBlockPos, WATER, false);
 						} else if (d == coreRadius + 3) {
 							if (Math.abs(x2 - x) < 2 || Math.abs(z2 - z) < 2) {
-								chunk.setBlockState(currBlockPos, WATER);
+								chunk.setBlockState(currBlockPos, WATER, false);
 							} else {
-								chunk.setBlockState(currBlockPos, DARK_PRISMARINE);
+								chunk.setBlockState(currBlockPos, DARK_PRISMARINE, false);
 							}
 						} else if (d <= shellDistance) {
 							if (y2 % 10 == 0 || x2 % 10 == 0 || z2 % 10 == 0) {
 								if ((y2 - y) % 6 == 0 && ((x2 - x) % 4 == 2 || (z2 - z) % 4 == 0)) {
-									chunk.setBlockState(currBlockPos, SEA_LANTERN);
+									chunk.setBlockState(currBlockPos, SEA_LANTERN, false);
 								} else {
-									chunk.setBlockState(currBlockPos, PRISMARINE_BRICKS);
+									chunk.setBlockState(currBlockPos, PRISMARINE_BRICKS, false);
 								}
 							} else {
-								chunk.setBlockState(currBlockPos, WATER);
+								chunk.setBlockState(currBlockPos, WATER, false);
 							}
 						} else {
 							if (y2 % 2 == 0) {
-								chunk.setBlockState(currBlockPos, PRISMARINE);
+								chunk.setBlockState(currBlockPos, PRISMARINE, false);
 							} else {
-								chunk.setBlockState(currBlockPos, PRISMARINE_BRICKS);
+								chunk.setBlockState(currBlockPos, PRISMARINE_BRICKS, false);
 							}
 						}
 					}
@@ -157,9 +157,9 @@ public class OceanMonumentSphere extends Sphere<OceanMonumentSphere.Config> {
 		private boolean spawnGuardian(ChunkPos chunkPos, WorldGenLevel chunkRegion, BlockPos guardianPosition) {
 			Mob mobentity;
 			if (random.nextFloat() < 0.08) {
-				mobentity = EntityType.ELDER_GUARDIAN.create(chunkRegion.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+				mobentity = EntityType.ELDER_GUARDIAN.create(chunkRegion.getLevel());
 			} else {
-				mobentity = EntityType.GUARDIAN.create(chunkRegion.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+				mobentity = EntityType.GUARDIAN.create(chunkRegion.getLevel());
 			}
 			
 			if (mobentity != null) {
@@ -168,10 +168,10 @@ public class OceanMonumentSphere extends Sphere<OceanMonumentSphere.Config> {
 				double zLength = Mth.clamp(guardianPosition.getZ(), (double) chunkPos.getMinBlockZ() + (double) width, (double) chunkPos.getMinBlockZ() + 16.0D - (double) width);
 				
 				try {
-					mobentity.snapTo(xLength, guardianPosition.getY(), zLength, random.nextFloat() * 360.0F, 0.0F);
+					mobentity.absMoveTo(xLength, guardianPosition.getY(), zLength, random.nextFloat() * 360.0F, 0.0F);
 					mobentity.setPersistenceRequired();
-					if (mobentity.checkSpawnRules(chunkRegion, EntitySpawnReason.CHUNK_GENERATION) && mobentity.checkSpawnObstruction(chunkRegion)) {
-						mobentity.finalizeSpawn(chunkRegion, chunkRegion.getCurrentDifficultyAt(mobentity.blockPosition()), EntitySpawnReason.CHUNK_GENERATION, null);
+					if (mobentity.checkSpawnRules(chunkRegion, MobSpawnType.CHUNK_GENERATION) && mobentity.checkSpawnObstruction(chunkRegion)) {
+						mobentity.finalizeSpawn(chunkRegion, chunkRegion.getCurrentDifficultyAt(mobentity.blockPosition()), MobSpawnType.CHUNK_GENERATION, null, null);
 						boolean success = chunkRegion.addFreshEntity(mobentity);
 						if (!success) {
 							return true;

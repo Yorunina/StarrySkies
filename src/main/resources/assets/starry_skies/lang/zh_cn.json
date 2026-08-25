@@ -1,19 +1,10 @@
 {
   "biome.starry_skies.overworld": "繁星浩空",
-  "biome.starry_skies.nether": "异星惊空",
-  "biome.starry_skies.end": "贵星深空",
-
   "commands.starry_skies.locate.sphere.success": "最近的星球 %s 在 %s （%s 个方块外）",
   "commands.starry_skies.locate.sphere.noop": "无法在附近找到星球",
   "commands.starry_skies.locate.sphere.not_found": "无法在附近找到 “%s” 类型的星球",
-
   "advancements.starry_skies.starry_skies.title": "繁星浩空",
   "advancements.starry_skies.starry_skies.description": "星际穿越",
-  "advancements.starry_skies.starry_skies_nether.title": "异星惊空",
-  "advancements.starry_skies.starry_skies_nether.description": "惊星动魄",
-  "advancements.starry_skies.starry_skies_end.title": "贵星深空",
-  "advancements.starry_skies.starry_skies_end.description": "空鸣星稀",
-
   "advancements.starry_skies.group_structures.title": "结构行星",
   "advancements.starry_skies.group_structures.description": "第一次踏足于包含结构的星球",
   "advancements.starry_skies.group_fluids.title": "流体行星",
@@ -36,14 +27,12 @@
   "advancements.starry_skies.group_stones.description": "第一次踏足于由岩质方块构成的星球",
   "advancements.starry_skies.group_secret.title": "秘密奇星",
   "advancements.starry_skies.group_secret.description": "第一次踏足于充满秘密的星球",
-
   "advancements.starry_skies.sphere_stronghold.title": "要塞秘星",
   "advancements.starry_skies.sphere_stronghold.description": "第一次踏足于包含要塞的星球",
   "advancements.starry_skies.sphere_nether_fortress.title": "下界要塞异星",
   "advancements.starry_skies.sphere_nether_fortress.description": "第一次踏足于包含下界要塞的星球",
   "advancements.starry_skies.sphere_end_city.title": "末地城奇星",
   "advancements.starry_skies.sphere_end_city.description": "第一次踏足于包含末地城的星球",
-
   "advancements.starry_skies.sphere_beach.title": "沙滩行星",
   "advancements.starry_skies.sphere_beach.description": "第一次踏足于沙滩星球",
   "advancements.starry_skies.sphere_tuff.title": "凝灰行星",
@@ -180,7 +169,6 @@
   "advancements.starry_skies.sphere_ocean_monument.description": "第一次踏足于包含海洋神殿的星球",
   "advancements.starry_skies.sphere_end_glass.title": "末地玻璃星",
   "advancements.starry_skies.sphere_end_glass.description": "在贵星深空维度中，第一次踏足于玻璃星球",
-
   "advancements.starry_skies.sphere_dripstone.title": "钟乳石星",
   "advancements.starry_skies.sphere_dripstone.description": "第一次踏足于滴水石块星球",
   "advancements.starry_skies.sphere_ancient_debris.title": "楼兰古星",
@@ -211,12 +199,10 @@
   "advancements.starry_skies.sphere_crimson_wood.description": "第一次踏足于绯红菌星球",
   "advancements.starry_skies.sphere_warped_wood.title": "诡异行星",
   "advancements.starry_skies.sphere_warped_wood.description": "第一次踏足于诡异菌星球",
-
   "advancements.starry_skies.sphere_end_dungeon.title": "末地地牢之星",
   "advancements.starry_skies.sphere_end_dungeon.description": "在贵星深空维度中，第一次踏足于包含地牢的星球",
   "advancements.starry_skies.sphere_end_gateway.title": "归途",
   "advancements.starry_skies.sphere_end_gateway.description": "第一次踏足于包含末地折跃门星球",
   "advancements.starry_skies.sphere_end_stone.title": "终末奇星",
   "advancements.starry_skies.sphere_end_stone.description": "第一次踏足于末地石星球"
-
 }

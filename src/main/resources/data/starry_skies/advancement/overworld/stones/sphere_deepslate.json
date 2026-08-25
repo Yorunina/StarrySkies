@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:deepslate"
+      "item": "minecraft:deepslate"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_deepslate.title"

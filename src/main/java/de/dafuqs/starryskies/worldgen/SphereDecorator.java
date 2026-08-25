@@ -9,8 +9,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.loot.LootTable;
-import org.jspecify.annotations.*;
+import net.minecraft.resources.ResourceLocation;
+
 
 import java.util.*;
 
@@ -29,10 +29,10 @@ public abstract class SphereDecorator<FC extends SphereDecoratorConfig> {
 	public abstract boolean generate(SphereFeatureContext<FC> context);
 
 	public boolean generateIfValid(FC config, WorldGenLevel world, RandomSource random, BlockPos pos, PlacedSphere<?> sphere) {
-		return world.ensureCanWrite(pos) && this.generate(new SphereFeatureContext<>(world, random, ChunkPos.containing(pos), sphere, config));
+		return world.ensureCanWrite(pos) && this.generate(new SphereFeatureContext<>(world, random, new ChunkPos(pos), sphere, config));
 	}
 
-	protected void placeLootChest(@NonNull WorldGenLevel world, BlockPos blockPos, ResourceKey<LootTable> lootTable, RandomSource random) {
+	protected void placeLootChest(WorldGenLevel world, BlockPos blockPos, ResourceLocation lootTable, RandomSource random) {
 		BlockState chestBlockState = Blocks.CHEST.defaultBlockState();
 
 		// if the chest is placed in water: waterlog it!
@@ -58,7 +58,7 @@ public abstract class SphereDecorator<FC extends SphereDecoratorConfig> {
 		}
 	}
 	
-	protected @Nullable BlockPos findNextNonAirBlockInDirection(WorldGenLevel world, BlockPos blockPos, Direction direction, int maxBlocks) {
+	protected BlockPos findNextNonAirBlockInDirection(WorldGenLevel world, BlockPos blockPos, Direction direction, int maxBlocks) {
 		for (int i = 0; i < maxBlocks; i++) {
 			if (!world.getBlockState(blockPos.relative(direction, i)).isAir()) {
 				return blockPos.relative(direction, i);
@@ -185,7 +185,7 @@ public abstract class SphereDecorator<FC extends SphereDecoratorConfig> {
 		return list;
 	}
 	
-	protected @Nullable BlockPos getCaveBottomBlock(WorldGenLevel world, BlockPos pos, PlacedSphere<?> sphere) {
+	protected BlockPos getCaveBottomBlock(WorldGenLevel world, BlockPos pos, PlacedSphere<?> sphere) {
 		int x = sphere.getPosition().getX();
 		int z = sphere.getPosition().getZ();
 		int y = sphere.getPosition().getY();

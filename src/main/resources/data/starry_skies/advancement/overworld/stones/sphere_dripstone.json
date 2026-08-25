@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:dripstone_block"
+      "item": "minecraft:dripstone_block"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_dripstone.title"

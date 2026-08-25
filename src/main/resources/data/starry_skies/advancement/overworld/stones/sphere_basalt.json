@@ -1,7 +1,7 @@
-﻿{
+{
   "display": {
     "icon": {
-      "id": "minecraft:basalt"
+      "item": "minecraft:basalt"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_basalt.title"

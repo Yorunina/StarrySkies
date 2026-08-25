@@ -14,7 +14,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.awt.*;
 import java.util.List;
@@ -46,17 +46,17 @@ public class CaveSphere extends Sphere<CaveSphere.Config> {
 				SphereStateProvider.CODEC.optionalFieldOf("top_block").forGetter((config) -> Optional.ofNullable(config.topBlock)),
 				SphereStateProvider.CODEC.optionalFieldOf("bottom_block").forGetter((config) -> Optional.ofNullable(config.bottomBlock)),
 				SphereStateProvider.CODEC.optionalFieldOf("cave_floor_block").forGetter((config) -> Optional.ofNullable(config.caveFloorBlock)),
-				FloatProviders.codec(1.0F, 32.0F).fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
+				FloatProvider.codec(1.0F, 32.0F).fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
 		).apply(instance, (sphereConfig, shellBlock, topBlock, bottomBlock, caveFloorBlock, shellRadius) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, shellBlock, topBlock.orElse(null), bottomBlock.orElse(null), caveFloorBlock.orElse(null), shellRadius)));
 		
 		private final SphereStateProvider shellBlock;
-		private final @Nullable SphereStateProvider topBlock;
-		private final @Nullable SphereStateProvider bottomBlock;
-		private final @Nullable SphereStateProvider caveFloorBlock;
+		private final SphereStateProvider topBlock;
+		private final SphereStateProvider bottomBlock;
+		private final SphereStateProvider caveFloorBlock;
 		private final FloatProvider shellThickness;
 		
 		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider shellBlock,
-                      @Nullable SphereStateProvider topBlock, @Nullable SphereStateProvider bottomBlock, @Nullable SphereStateProvider caveFloorBlock, FloatProvider shellThickness) {
+                      SphereStateProvider topBlock, SphereStateProvider bottomBlock, SphereStateProvider caveFloorBlock, FloatProvider shellThickness) {
 			super(size, decorators, spawns, generation);
 			
 			this.shellBlock = shellBlock;
@@ -88,8 +88,8 @@ public class CaveSphere extends Sphere<CaveSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -114,20 +114,20 @@ public class CaveSphere extends Sphere<CaveSphere.Config> {
 						
 						if (d > this.radius - 1) {
 							if (isBottomBlock(d, x2, y2, z2)) {
-								chunk.setBlockState(currBlockPos, this.bottomBlock.getState(level, random, currBlockPos));
+								chunk.setBlockState(currBlockPos, this.bottomBlock.getState(random, currBlockPos), false);
 							} else if (isTopBlock(d, x2, y2, z2)) {
-								chunk.setBlockState(currBlockPos, this.topBlock.getState(level, random, currBlockPos));
+								chunk.setBlockState(currBlockPos, this.topBlock.getState(random, currBlockPos), false);
 							} else {
-								chunk.setBlockState(currBlockPos, this.shellBlock.getState(level, random, currBlockPos));
+								chunk.setBlockState(currBlockPos, this.shellBlock.getState(random, currBlockPos), false);
 							}
 						} else if (d <= this.radius - this.shellThickness) {
 							Point point = new Point(x2, z2);
 							if (!floorBlocks.containsKey(point)) {
 								floorBlocks.put(new Point(x2, z2), y2);
-								chunk.setBlockState(currBlockPos.below(), this.caveFloorBlock.getState(level, random, currBlockPos));
+								chunk.setBlockState(currBlockPos.below(), this.caveFloorBlock.getState(random, currBlockPos), false);
 							}
 						} else if (d < this.radius) {
-							chunk.setBlockState(currBlockPos, this.shellBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.shellBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

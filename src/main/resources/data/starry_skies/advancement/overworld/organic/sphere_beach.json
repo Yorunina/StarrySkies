@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:iron_shovel"
+      "item": "minecraft:iron_shovel"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_beach.title"

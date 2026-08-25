@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:rooted_dirt"
+      "item": "minecraft:rooted_dirt"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_rooted_dirt.title"

@@ -13,7 +13,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -34,14 +34,14 @@ public class ShellSphere<SC extends ShellSphere.Config> extends Sphere<SC> {
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
 				SphereStateProvider.CODEC.fieldOf("main_block").forGetter((config) -> config.innerBlock),
 				SphereStateProvider.CODEC.fieldOf("shell_block").forGetter((config) -> config.shellBlock),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
 		).apply(instance, (sphereConfig, innerBlock, shellBlock, shellThickness) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, innerBlock, shellBlock, shellThickness)));
 		
 		protected final SphereStateProvider innerBlock;
 		protected final SphereStateProvider shellBlock;
 		protected final IntProvider shellThickness;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider innerBlock, SphereStateProvider shellBlock, IntProvider shellThickness) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider innerBlock, SphereStateProvider shellBlock, IntProvider shellThickness) {
 			super(size, decorators, spawns, generation);
 			this.innerBlock = innerBlock;
 			this.shellBlock = shellBlock;
@@ -65,8 +65,8 @@ public class ShellSphere<SC extends ShellSphere.Config> extends Sphere<SC> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -88,9 +88,9 @@ public class ShellSphere<SC extends ShellSphere.Config> extends Sphere<SC> {
 						currBlockPos.set(x2, y2, z2);
 						
 						if (d <= (this.radius - this.shellRadius)) {
-							chunk.setBlockState(currBlockPos, this.innerBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.innerBlock.getState(random, currBlockPos), false);
 						} else {
-							chunk.setBlockState(currBlockPos, this.shellBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.shellBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

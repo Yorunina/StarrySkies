@@ -1,29 +1,35 @@
 {
-  "type": "starry_skies:mushroom",
-  "config": {
-    "mushroom_block": {
-      "Name": "minecraft:red_mushroom_block"
-    },
-    "stem_block": {
-      "Name": "minecraft:mushroom_stem"
-    },
-    "shell_thickness": {
-      "type": "minecraft:uniform",
-      "min_inclusive": 2,
-      "max_inclusive": 3
-    },
+    "type":  "starry_skies:mushroom",
+    "config":  {
+                   "mushroom_block":  {
+                                          "Name":  "minecraft:red_mushroom_block"
+                                      },
+                   "stem_block":  {
+                                      "Name":  "minecraft:mushroom_stem"
+                                  },
+                   "shell_thickness":  {
+                                           "type":  "minecraft:uniform",
+                                           "value":  {
+                                                         "min_inclusive":  2,
+                                                         "max_inclusive":  3
+                                                     }
+                                       },
+                   "size":  {
+                                "type":  "minecraft:uniform",
+                                "value":  {
+                                              "min_inclusive":  6,
+                                              "max_exclusive":  15
+                                          }
+                            },
+                   "decorators":  {
 
-    "size": {
-      "type": "minecraft:uniform",
-      "min_inclusive": 4,
-      "max_exclusive": 10
-    },
+                                  },
+                   "spawns":  [
 
-    "decorators": {},
-    "spawns": [],
-    "generation": {
-      "weight": 5.0,
-      "group": "starry_skies:nether/treasure"
-    }
-  }
+                              ],
+                   "generation":  {
+                                      "weight":  5.0,
+                                      "group":  "starry_skies:overworld/treasure"
+                                  }
+               }
 }

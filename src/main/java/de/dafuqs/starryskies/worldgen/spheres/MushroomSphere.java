@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.util.*;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -34,14 +34,14 @@ public class MushroomSphere extends Sphere<MushroomSphere.Config> {
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
 				BlockState.CODEC.fieldOf("stem_block").forGetter((config) -> config.stemBlock),
 				BlockState.CODEC.fieldOf("mushroom_block").forGetter((config) -> config.mushroomBlock),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness)
 		).apply(instance, (sphereConfig, stemBlock, mushroomBlock, shellThickness) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, stemBlock, mushroomBlock, shellThickness)));
 		
 		protected final BlockState stemBlock;
 		protected final BlockState mushroomBlock;
 		protected final IntProvider shellThickness;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, BlockState stemBlock, BlockState mushroomBlock, IntProvider shellThickness) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, BlockState stemBlock, BlockState mushroomBlock, IntProvider shellThickness) {
 			super(size, decorators, spawns, generation);
 			this.stemBlock = stemBlock;
 			this.mushroomBlock = mushroomBlock;
@@ -66,8 +66,8 @@ public class MushroomSphere extends Sphere<MushroomSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -108,11 +108,11 @@ public class MushroomSphere extends Sphere<MushroomSphere.Config> {
 						
 						long rounded = Math.round(d);
 						if (rounded < (this.radius - this.shellRadius)) {
-							chunk.setBlockState(currBlockPos, this.stemBlock);
+							chunk.setBlockState(currBlockPos, this.stemBlock, false);
 						} else if (d < this.radius - 1) {
-							chunk.setBlockState(currBlockPos, placementBlockstateInner);
+							chunk.setBlockState(currBlockPos, placementBlockstateInner, false);
 						} else {
-							chunk.setBlockState(currBlockPos, placementBlockstateOuter);
+							chunk.setBlockState(currBlockPos, placementBlockstateOuter, false);
 						}
 					}
 				}

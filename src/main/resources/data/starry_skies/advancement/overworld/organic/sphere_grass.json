@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:grass_block"
+      "item": "minecraft:grass_block"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_grass.title"

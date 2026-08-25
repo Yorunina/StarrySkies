@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:mycelium"
+      "item": "minecraft:mycelium"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_mycelium.title"

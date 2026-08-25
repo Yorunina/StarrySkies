@@ -13,7 +13,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -37,7 +37,7 @@ public class SimpleSphere extends Sphere<SimpleSphere.Config> {
 		
 		protected final SphereStateProvider state;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider state) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider state) {
 			super(size, decorators, spawns, generation);
 			this.state = state;
 		}
@@ -65,8 +65,8 @@ public class SimpleSphere extends Sphere<SimpleSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -87,7 +87,7 @@ public class SimpleSphere extends Sphere<SimpleSphere.Config> {
 						}
 						
 						currBlockPos.set(x2, y2, z2);
-						chunk.setBlockState(currBlockPos, this.state.getState(level, random, currBlockPos));
+						chunk.setBlockState(currBlockPos, this.state.getState(random, currBlockPos), false);
 					}
 				}
 			}

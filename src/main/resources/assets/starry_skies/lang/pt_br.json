@@ -1,19 +1,10 @@
 {
   "biome.starry_skies.overworld": "Céu Estrelado",
-  "biome.starry_skies.nether": "Céu Assustador",
-  "biome.starry_skies.end": "Céu Escasso",
-
   "commands.starry_skies.locate.sphere.success": "O %s mais próximo está em %s (%s blocos de distância)",
   "commands.starry_skies.locate.sphere.noop": "Não foi possível encontrar uma esfera em uma distância razoável",
   "commands.starry_skies.locate.sphere.not_found": "Não foi possível encontrar uma esfera do tipo \"%s\" em uma distância razoável",
-
   "advancements.starry_skies.starry_skies.title": "Starry Skies",
   "advancements.starry_skies.starry_skies.description": "Entre na dimensão do Céu Estrelado",
-  "advancements.starry_skies.starry_skies_nether.title": "Céu Assustador",
-  "advancements.starry_skies.starry_skies_nether.description": "Como o Céu Estrelado (mas em vermelho)!",
-  "advancements.starry_skies.starry_skies_end.title": "Céu Escasso",
-  "advancements.starry_skies.starry_skies_end.description": "Como o Céu Estrelado (mas... diferente).",
-
   "advancements.starry_skies.group_structures.title": "Esferas de Estrutura",
   "advancements.starry_skies.group_structures.description": "Encontre sua primeira esfera de estrutura",
   "advancements.starry_skies.group_fluids.title": "Esferas de Fluido",
@@ -36,14 +27,12 @@
   "advancements.starry_skies.group_stones.description": "Encontre sua primeira esfera de pedra",
   "advancements.starry_skies.group_secret.title": "Esferas Cristalinas",
   "advancements.starry_skies.group_secret.description": "Encontre sua primeira esfera secreta",
-
   "advancements.starry_skies.sphere_stronghold.title": "Esfera: Forte",
   "advancements.starry_skies.sphere_stronghold.description": "Encontre sua primeira esfera de Forte",
   "advancements.starry_skies.sphere_nether_fortress.title": "Esfera: Fortaleza do Nether",
   "advancements.starry_skies.sphere_nether_fortress.description": "Encontre sua primeira esfera de Fortaleza do Nether",
   "advancements.starry_skies.sphere_end_city.title": "Esfera: Cidade do End",
   "advancements.starry_skies.sphere_end_city.description": "Encontre sua primeira esfera de Cidade do End",
-
   "advancements.starry_skies.sphere_beach.title": "Esfera: Praia",
   "advancements.starry_skies.sphere_beach.description": "Encontre sua primeira esfera de praia",
   "advancements.starry_skies.sphere_tuff.title": "Esfera: Tufo",
@@ -180,7 +169,6 @@
   "advancements.starry_skies.sphere_ocean_monument.description": "Encontre sua primeira esfera de monumento oceânico",
   "advancements.starry_skies.sphere_end_glass.title": "Esfera: Vidro do End",
   "advancements.starry_skies.sphere_end_glass.description": "Encontre sua primeira esfera de vidro do end",
-
   "advancements.starry_skies.sphere_dripstone.title": "Esfera: Espeleotema",
   "advancements.starry_skies.sphere_dripstone.description": "Encontre sua primeira esfera de espeleotema",
   "advancements.starry_skies.sphere_ancient_debris.title": "Esfera: Detritos Ancestrais",
@@ -211,12 +199,10 @@
   "advancements.starry_skies.sphere_crimson_wood.description": "Encontre sua primeira esfera de madeira carmesim",
   "advancements.starry_skies.sphere_warped_wood.title": "Esfera: Madeira Distorcida",
   "advancements.starry_skies.sphere_warped_wood.description": "Encontre sua primeira esfera de madeira distorcida",
-
   "advancements.starry_skies.sphere_end_dungeon.title": "Esfera: Masmorra do End",
   "advancements.starry_skies.sphere_end_dungeon.description": "Encontre sua primeira esfera de masmorra do end",
   "advancements.starry_skies.sphere_end_gateway.title": "O caminho de casa",
   "advancements.starry_skies.sphere_end_gateway.description": "Encontre sua primeira esfera de portal de transição do end",
   "advancements.starry_skies.sphere_end_stone.title": "Esfera: Pedra do End",
   "advancements.starry_skies.sphere_end_stone.description": "Encontre sua primeira esfera de pedra do end"
-
 }

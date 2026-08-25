@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:lapis_ore"
+      "item": "minecraft:lapis_ore"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_lapis.title"

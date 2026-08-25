@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:glowstone"
+      "item": "minecraft:glowstone"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_glowstone.title"

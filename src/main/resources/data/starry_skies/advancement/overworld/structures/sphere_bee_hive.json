@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:honey_block"
+      "item": "minecraft:honey_block"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_bee_hive.title"

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:ice"
+      "item": "minecraft:ice"
     },
     "title": {
       "translate": "advancements.starry_skies.group_rare.title"

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:spawner"
+      "item": "minecraft:spawner"
     },
     "title": {
       "translate": "advancements.starry_skies.group_structures.title"

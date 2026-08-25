@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:podzol"
+      "item": "minecraft:podzol"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_podzol.title"

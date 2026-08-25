@@ -5,7 +5,7 @@ import de.dafuqs.starryskies.worldgen.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import org.jspecify.annotations.*;
+
 
 public class SphereDecorationFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -14,12 +14,12 @@ public class SphereDecorationFeature extends Feature<NoneFeatureConfiguration> {
 	}
 
 	@Override
-	public boolean place(@NonNull FeaturePlaceContext featureContext) {
+	public boolean place(FeaturePlaceContext featureContext) {
 		if (featureContext.chunkGenerator() instanceof StarrySkyChunkGenerator starrySkyChunkGenerator) {
 			SystemGenerator systemGenerator = starrySkyChunkGenerator.getSystemGenerator();
 			
 			for (PlacedSphere<?> sphere : systemGenerator.getSystem(featureContext.level(), featureContext.origin())) {
-				if (sphere.isInChunk(ChunkPos.containing(featureContext.origin()))) {
+				if (sphere.isInChunk(new ChunkPos(featureContext.origin()))) {
 					sphere.decorate(featureContext.level(), featureContext.origin(), featureContext.random());
 				}
 			}

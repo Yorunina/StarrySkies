@@ -14,10 +14,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelAccessor;
-import org.jspecify.annotations.NonNull;
 
-import java.awt.*;
-import java.util.ArrayList;
+
+import java.awt.Point;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -25,17 +24,17 @@ import java.util.function.Predicate;
 
 public class Support {
 
-	private static final List<Point> AROUND_POINTS = new ArrayList<>() {{
-		add(new Point(0, 0));
-		add(new Point(1, -1));
-		add(new Point(1, 0));
-		add(new Point(1, 1));
-		add(new Point(0, -1));
-		add(new Point(0, 1));
-		add(new Point(-1, -1));
-		add(new Point(-1, 0));
-		add(new Point(-1, 1));
-	}};
+	private static final List<SystemOffset> AROUND_POINTS = List.of(
+			new SystemOffset(0, 0),
+			new SystemOffset(1, -1),
+			new SystemOffset(1, 0),
+			new SystemOffset(1, 1),
+			new SystemOffset(0, -1),
+			new SystemOffset(0, 1),
+			new SystemOffset(-1, -1),
+			new SystemOffset(-1, 0),
+			new SystemOffset(-1, 1)
+	);
 	
 	public static Optional<SphereDistance> getClosestSphere(ServerLevel world, BlockPos pos) {
 		if (!(world.getChunkSource().getGenerator() instanceof StarrySkyChunkGenerator starrySkyChunkGenerator)) {
@@ -55,25 +54,31 @@ public class Support {
 				}
 			}
 			
-			return Optional.of(new SphereDistance(closestSphere, currentMinDistance));
+			return closestSphere == null
+					? Optional.empty()
+					: Optional.of(new SphereDistance(closestSphere, currentMinDistance));
 		} else {
 			return Optional.empty();
 		}
 	}
 	
-	public static Optional<Pair<BlockPos, Holder<ConfiguredSphere<?, ?>>>> getClosestSphere3x3(@NonNull ServerLevel serverWorld, BlockPos position, Predicate<Holder<ConfiguredSphere<?, ?>>> predicate, RegistryAccess registryManager) {
+	public static Optional<Pair<BlockPos, Holder<ConfiguredSphere<?, ?>>>> getClosestSphere3x3(ServerLevel serverWorld, BlockPos position, Predicate<Holder<ConfiguredSphere<?, ?>>> predicate, RegistryAccess registryManager) {
 		if (!(serverWorld.getChunkSource().getGenerator() instanceof StarrySkyChunkGenerator starrySkyChunkGenerator)) {
 			return Optional.empty();
 		}
 		
 		SystemGenerator systemGenerator = starrySkyChunkGenerator.getSystemGenerator();
+		if (systemGenerator == null) {
+			return Optional.empty();
+		}
 		
 		PlacedSphere<?> closestSphere = null;
 		double currentMinDistance = Double.MAX_VALUE;
-		for (Point currentPoint : AROUND_POINTS) {
-			Point systemPos = getSystemCoordinateFromChunkCoordinate(position.getX() / 16, position.getZ() / 16);
+		ChunkPos chunkPos = new ChunkPos(position);
+		Point systemPos = getSystemCoordinateFromChunkCoordinate(chunkPos.x, chunkPos.z);
+		for (SystemOffset currentPoint : AROUND_POINTS) {
 			
-			for (PlacedSphere<?> p : systemGenerator.getSystem(serverWorld, new Point(systemPos.x + currentPoint.x, systemPos.y + currentPoint.y))) {
+			for (PlacedSphere<?> p : systemGenerator.getSystem(serverWorld, new Point(systemPos.x + currentPoint.x(), systemPos.y + currentPoint.z()))) {
 				if (predicate.test(p.getRegistryEntry(registryManager))) {
 					double currDist = position.distSqr(p.getPosition());
 					if (currDist < currentMinDistance) {
@@ -82,48 +87,39 @@ public class Support {
 					}
 				}
 			}
-			
-			if (closestSphere != null) {
-				return Optional.of(new Pair<>(closestSphere.getPosition(), closestSphere.getRegistryEntry(registryManager)));
-			}
 		}
-		
-		return Optional.empty();
+
+		return closestSphere == null
+				? Optional.empty()
+				: Optional.of(new Pair<>(closestSphere.getPosition(), closestSphere.getRegistryEntry(registryManager)));
 	}
 
-	public static <E> E getWeightedRandom(@NonNull Map<E, Float> weights, RandomSource random) {
+	public static <E> E getWeightedRandom(Map<E, Float> weights, RandomSource random) {
 		E result = null;
 		double bestValue = Double.MAX_VALUE;
 
-		for (E element : weights.keySet()) {
-			double value = -Math.log(random.nextDouble()) / (weights.get(element));
+		for (Map.Entry<E, Float> entry : weights.entrySet()) {
+			Float weight = entry.getValue();
+			if (weight == null || !Float.isFinite(weight) || weight <= 0.0F) {
+				continue;
+			}
+
+			double value = -Math.log(Math.max(Double.MIN_VALUE, random.nextDouble())) / weight;
 
 			if (value < bestValue) {
 				bestValue = value;
-				result = element;
+				result = entry.getKey();
 			}
 		}
 		return result;
 	}
 
-	public static @NonNull Point getSystemCoordinateFromChunkCoordinate(int chunkX, int chunkZ) {
-        int systemSizeChunks = StarrySkyConfig.CONFIG.systemSizeChunks.get();
-
-		int sysX;
-		if (chunkX >= 0) {
-			sysX = chunkX / systemSizeChunks;
-		} else {
-			sysX = (int) Math.floor(chunkX / (float) systemSizeChunks);
-		}
-
-		int sysZ;
-		if (chunkZ >= 0) {
-			sysZ = chunkZ / systemSizeChunks;
-		} else {
-			sysZ = (int) Math.floor(chunkZ / (float) systemSizeChunks);
-		}
-
-		return new Point(sysX, sysZ);
+	public static Point getSystemCoordinateFromChunkCoordinate(int chunkX, int chunkZ) {
+		int systemSizeChunks = StarrySkyConfig.CONFIG.systemSizeChunks.get();
+		return new Point(
+				Math.floorDiv(chunkX, systemSizeChunks),
+				Math.floorDiv(chunkZ, systemSizeChunks)
+		);
 	}
 
 	/**
@@ -133,11 +129,11 @@ public class Support {
 	 * @param highest The highest number (inclusive)
 	 * @return The random number between lowest and highest
 	 */
-	public static int getRandomBetween(@NonNull RandomSource random, int lowest, int highest) {
+	public static int getRandomBetween(RandomSource random, int lowest, int highest) {
 		return lowest + random.nextInt(highest - lowest + 1);
 	}
 
-	public static float getRandomBetween(@NonNull RandomSource random, float lowest, float highest) {
+	public static float getRandomBetween(RandomSource random, float lowest, float highest) {
 		return lowest + random.nextFloat() * (highest - lowest);
 	}
 
@@ -145,18 +141,18 @@ public class Support {
 		return Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) + (z1 - z2) * (z1 - z2));
 	}
 
-	public static double getDistance(@NonNull BlockPos blockPos1, @NonNull BlockPos blockpos2) {
+	public static double getDistance(BlockPos blockPos1, BlockPos blockpos2) {
 		return getDistance(blockPos1.getX(), blockPos1.getY(), blockPos1.getZ(), blockpos2.getX(), blockpos2.getY(), blockpos2.getZ());
 	}
 
-	public static boolean isBlockPosInChunkPos(@NonNull ChunkPos chunkPos, @NonNull BlockPos blockPos) {
+	public static boolean isBlockPosInChunkPos(ChunkPos chunkPos, BlockPos blockPos) {
 		return (blockPos.getX() >= chunkPos.getMinBlockX()
 				&& blockPos.getX() < chunkPos.getMinBlockX() + 16
 				&& blockPos.getZ() >= chunkPos.getMinBlockZ()
 				&& blockPos.getZ() < chunkPos.getMinBlockZ() + 16);
 	}
 
-	public static int getLowerGroundBlock(LevelAccessor world, @NonNull BlockPos position, int minHeight) {
+	public static int getLowerGroundBlock(LevelAccessor world, BlockPos position, int minHeight) {
 		BlockPos.MutableBlockPos blockPos$Mutable = new BlockPos.MutableBlockPos(position.getX(), position.getY(), position.getZ());
 
 		//if height is an air block, move down until we reached a solid block. We are now on the surface of a piece of land
@@ -169,11 +165,11 @@ public class Support {
 		return blockPos$Mutable.getY();
 	}
 
-	public static int getUpperGroundBlock(LevelAccessor world, @NonNull BlockPos position, int minHeight) {
+	public static int getUpperGroundBlock(LevelAccessor world, BlockPos position, int maxHeight) {
 		BlockPos.MutableBlockPos blockPos$Mutable = new BlockPos.MutableBlockPos(position.getX(), position.getY(), position.getZ());
 
-		//if height is an air block, move down until we reached a solid block. We are now on the surface of a piece of land
-		while (blockPos$Mutable.getY() > minHeight) {
+		// If the starting position is empty, move up until a solid block is found.
+		while (blockPos$Mutable.getY() < maxHeight) {
 			if (!world.isEmptyBlock(blockPos$Mutable)) {
 				return blockPos$Mutable.getY();
 			}
@@ -190,6 +186,9 @@ public class Support {
 			this.sphere = sphere;
 			this.squaredDistance = squaredDistance;
 		}
+	}
+
+	private record SystemOffset(int x, int z) {
 	}
 	
 }

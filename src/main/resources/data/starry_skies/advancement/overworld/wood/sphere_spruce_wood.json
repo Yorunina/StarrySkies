@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:spruce_wood"
+      "item": "minecraft:spruce_wood"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_spruce_wood.title"

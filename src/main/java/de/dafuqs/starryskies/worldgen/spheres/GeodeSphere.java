@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -52,7 +52,7 @@ public class GeodeSphere extends Sphere<GeodeSphere.Config> {
 		private final SphereStateProvider middleBlockState;
 		private final SphereStateProvider outerBlockState;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation,
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation,
                       SphereStateProvider innerBlockState, SphereStateProvider innerSpecklesBlockState, float speckleChance, SphereStateProvider innerSpecklesAttachedBlockState, SphereStateProvider middleBlockState, SphereStateProvider outerBlockState) {
 			super(size, decorators, spawns, generation);
 			this.innerBlockState = innerBlockState;
@@ -87,8 +87,8 @@ public class GeodeSphere extends Sphere<GeodeSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -113,29 +113,29 @@ public class GeodeSphere extends Sphere<GeodeSphere.Config> {
 							// nothing
 						} else if (d < this.radius - 3) {
 							if (random.nextFloat() < speckleChance) {
-								chunk.setBlockState(currBlockPos, innerSpecklesBlockState.getState(level, random, currBlockPos));
+								chunk.setBlockState(currBlockPos, innerSpecklesBlockState.getState(random, currBlockPos), false);
 
 								// since we are operating on a chunk-by-chunk basis,
 								// we cannot spill into neighnoring chunks. So if a budding block
 								// is at a chunk border it will not have attached crystals. Big sad
 								for (Direction direction : Direction.values()) {
 									BlockPos posInDirection = currBlockPos.relative(direction);
-									BlockState crystalState = innerSpecklesAttachedBlockState.getState(level, random, posInDirection);
+									BlockState crystalState = innerSpecklesAttachedBlockState.getState(random, posInDirection);
 									if (Support.isBlockPosInChunkPos(chunk.getPos(), posInDirection) && BuddingAmethystBlock.canClusterGrowAtState(chunk.getBlockState(posInDirection))) {
 										if (crystalState.hasProperty(BlockStateProperties.FACING)) {
 											crystalState = crystalState.setValue(BlockStateProperties.FACING, direction);
 										}
-										chunk.setBlockState(posInDirection, crystalState);
+										chunk.setBlockState(posInDirection, crystalState, false);
 									}
 								}
 
 							} else {
-								chunk.setBlockState(currBlockPos, innerBlockState.getState(level, random, currBlockPos));
+								chunk.setBlockState(currBlockPos, innerBlockState.getState(random, currBlockPos), false);
 							}
 						} else if (d < this.radius - 2) {
-							chunk.setBlockState(currBlockPos, middleBlockState.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, middleBlockState.getState(random, currBlockPos), false);
 						} else if (d < this.radius - 1) {
-							chunk.setBlockState(currBlockPos, outerBlockState.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, outerBlockState.getState(random, currBlockPos), false);
 						}
 					}
 				}

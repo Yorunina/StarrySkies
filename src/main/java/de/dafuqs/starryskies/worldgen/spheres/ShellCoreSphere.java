@@ -13,7 +13,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -37,9 +37,9 @@ public class ShellCoreSphere extends Sphere<ShellCoreSphere.Config> {
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
 				SphereStateProvider.CODEC.fieldOf("main_block").forGetter((config) -> config.mainBlock),
 				SphereStateProvider.CODEC.fieldOf("shell_block").forGetter((config) -> config.shellBlock),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
 				SphereStateProvider.CODEC.fieldOf("core_block").forGetter((config) -> config.coreBlock),
-				FloatProviders.codec(1.0F, 32.0F).fieldOf("core_radius").forGetter((config) -> config.coreRadius)
+				FloatProvider.codec(1.0F, 32.0F).fieldOf("core_radius").forGetter((config) -> config.coreRadius)
 		).apply(instance, (sphereConfig, mainBlock, shellBlock, shellThickness, coreBlock, coreRadius) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, mainBlock, shellBlock, shellThickness, coreBlock, coreRadius)));
 		
 		protected final SphereStateProvider mainBlock;
@@ -48,7 +48,7 @@ public class ShellCoreSphere extends Sphere<ShellCoreSphere.Config> {
 		private final SphereStateProvider coreBlock;
 		private final FloatProvider coreRadius;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider mainBlock, SphereStateProvider shellBlock, IntProvider shellThickness, SphereStateProvider coreBlock, FloatProvider coreRadius) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider mainBlock, SphereStateProvider shellBlock, IntProvider shellThickness, SphereStateProvider coreBlock, FloatProvider coreRadius) {
 			super(size, decorators, spawns, generation);
 			this.mainBlock = mainBlock;
 			this.shellBlock = shellBlock;
@@ -79,8 +79,8 @@ public class ShellCoreSphere extends Sphere<ShellCoreSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -104,11 +104,11 @@ public class ShellCoreSphere extends Sphere<ShellCoreSphere.Config> {
 						currBlockPos.set(x2, y2, z2);
 						
 						if (d <= this.coreRadius) {
-							chunk.setBlockState(currBlockPos, this.coreBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.coreBlock.getState(random, currBlockPos), false);
 						} else if (d <= this.radius - this.shellRadius) {
-							chunk.setBlockState(currBlockPos, this.mainBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.mainBlock.getState(random, currBlockPos), false);
 						} else {
-							chunk.setBlockState(currBlockPos, this.shellBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.shellBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:red_sand"
+      "item": "minecraft:red_sand"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_red_sand.title"

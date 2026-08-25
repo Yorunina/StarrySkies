@@ -1,41 +1,38 @@
 package de.dafuqs.starryskies.client;
 
 import de.dafuqs.starryskies.StarrySkies;
-import de.dafuqs.starryskies.Support;
-import de.dafuqs.starryskies.advancements.StarryAdvancementCriteria;
 import de.dafuqs.starryskies.client.sky.StarrySkyBox;
+import de.dafuqs.starryskies.client.sky.StarrySkyEffects;
 import de.dafuqs.starryskies.configs.StarrySkyConfig;
-import de.dafuqs.starryskies.worldgen.PlacedSphere;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.PlayerList;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import de.dafuqs.starryskies.registries.StarryDimensionKeys;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-import java.util.Optional;
-
-@Mod(value = StarrySkies.MOD_ID, dist = Dist.CLIENT)
-@EventBusSubscriber(modid = StarrySkies.MOD_ID)
+@Mod.EventBusSubscriber(modid = StarrySkies.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class StarrySkiesClient {
 
 	public static StarrySkyBox SKYBOX;
 
-    public StarrySkiesClient(IEventBus modBus, ModContainer modContainer) {
+	@SubscribeEvent
+	public static void clientSetup(FMLClientSetupEvent event) {
+		boolean rainbow = StarrySkyConfig.CONFIG.rainbowSkybox.get();
+		StarrySkyBoxTextures.INSTANCE.set(
+				rainbow ? "textures/skybox/rainbow_up.png" : "textures/skybox/light.png",
+				rainbow ? "textures/skybox/rainbow_down.png" : "textures/skybox/darker.png",
+				rainbow ? "textures/skybox/rainbow_hori.png" : "textures/skybox/hori.png",
+				rainbow ? "textures/skybox/rainbow_hori.png" : "textures/skybox/hori.png",
+				rainbow ? "textures/skybox/rainbow_hori.png" : "textures/skybox/hori.png",
+				rainbow ? "textures/skybox/rainbow_hori.png" : "textures/skybox/hori.png"
+		);
+		SKYBOX = new StarrySkyBox();
+	}
 
-    }
-
-    @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
-        if (StarrySkyConfig.CONFIG.rainbowSkybox.get()) {
-            StarrySkyBoxTextures.INSTANCE.set("textures/skybox/rainbow_up.png", "textures/skybox/rainbow_down.png", "textures/skybox/rainbow_hori.png", "textures/skybox/rainbow_hori.png", "textures/skybox/rainbow_hori.png", "textures/skybox/rainbow_hori.png");
-        } else {
-            StarrySkyBoxTextures.INSTANCE.set("textures/skybox/light.png", "textures/skybox/darker.png", "textures/skybox/hori.png", "textures/skybox/hori.png", "textures/skybox/hori.png", "textures/skybox/hori.png");
-        }
-    }
+	@SubscribeEvent
+	public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
+		event.register(StarryDimensionKeys.STARRY_SKIES_DIMENSION_ID, new StarrySkyEffects());
+	}
 
 }

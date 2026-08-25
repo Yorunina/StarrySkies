@@ -14,7 +14,7 @@ public record PointedDripstoneDecoratorConfig(Block block, IntProvider height,
 	public static final Codec<PointedDripstoneDecoratorConfig> CODEC = RecordCodecBuilder.create((instance) ->
 			instance.group(
 					BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(decorator -> decorator.block),
-					IntProviders.POSITIVE_CODEC.fieldOf("height").forGetter(decorator -> decorator.height),
+					IntProvider.POSITIVE_CODEC.fieldOf("height").forGetter(decorator -> decorator.height),
 					ExtraCodecs.POSITIVE_FLOAT.fieldOf("chance").forGetter(decorator -> decorator.chance)
 			).apply(instance, PointedDripstoneDecoratorConfig::new));
 	

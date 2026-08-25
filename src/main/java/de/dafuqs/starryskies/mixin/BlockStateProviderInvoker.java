@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(BlockStateProvider.class)
 public interface BlockStateProviderInvoker {
 
-    @Invoker("type")
-    BlockStateProviderType<BlockStateProvider> invokeType();
+	@Invoker("type")
+	BlockStateProviderType<BlockStateProvider> invokeType();
 
 }

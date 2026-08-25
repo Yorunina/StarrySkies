@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:flowering_azalea_leaves"
+      "item": "minecraft:flowering_azalea_leaves"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_azalea_wood.title"

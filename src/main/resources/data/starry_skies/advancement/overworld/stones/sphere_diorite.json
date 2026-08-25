@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:diorite"
+      "item": "minecraft:diorite"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_diorite.title"

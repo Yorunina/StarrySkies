@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:brown_mushroom"
+      "item": "minecraft:brown_mushroom"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_brown_mushroom.title"

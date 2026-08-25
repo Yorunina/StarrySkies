@@ -3,6 +3,7 @@ package de.dafuqs.starryskies.worldgen.decorators;
 import com.mojang.serialization.*;
 import de.dafuqs.starryskies.worldgen.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.*;
@@ -43,8 +44,9 @@ public class MobSpawnerDecorator extends SphereDecorator<MobSpawnerDecoratorConf
 		if (spawnerPos != null) {
 			world.setBlock(spawnerPos, Blocks.SPAWNER.defaultBlockState(), 3);
 			if (world.getBlockEntity(spawnerPos) instanceof SpawnerBlockEntity spawnerBlock) {
-				Optional<Holder.Reference<EntityType<?>>> entry = world.registryAccess().get(config.entityType());
-				entry.ifPresent(entityTypeReference -> spawnerBlock.getSpawner().setEntityId(entityTypeReference.value(), null, random, spawnerPos));
+				world.registryAccess().registry(Registries.ENTITY_TYPE)
+						.flatMap(registry -> registry.getHolder(config.entityType()))
+						.ifPresent(entityTypeReference -> spawnerBlock.getSpawner().setEntityId(entityTypeReference.value(), null, random, spawnerPos));
 			}
 			return true;
 		}

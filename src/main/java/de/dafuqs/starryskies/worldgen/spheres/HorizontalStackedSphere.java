@@ -14,7 +14,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -38,7 +38,7 @@ public class HorizontalStackedSphere extends Sphere<HorizontalStackedSphere.Conf
 		
 		protected final List<BlockState> states;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, List<BlockState> states) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, List<BlockState> states) {
 			super(size, decorators, spawns, generation);
 			this.states = states;
 		}
@@ -65,8 +65,8 @@ public class HorizontalStackedSphere extends Sphere<HorizontalStackedSphere.Conf
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -91,7 +91,7 @@ public class HorizontalStackedSphere extends Sphere<HorizontalStackedSphere.Conf
 						}
 						
 						currBlockPos.set(x2, y2, z2);
-						chunk.setBlockState(currBlockPos, currentBlockState);
+						chunk.setBlockState(currBlockPos, currentBlockState, false);
 					}
 				}
 			}

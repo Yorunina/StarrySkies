@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:cyan_stained_glass"
+      "item": "minecraft:cyan_stained_glass"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_stained_glass.title"

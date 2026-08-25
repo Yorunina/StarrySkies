@@ -1,6 +1,6 @@
 {
-  "spheres_per_system": 2000,
-  "min_distance_between_spheres": 10,
+  "spheres_per_system": 1000,
+  "min_distance_between_spheres": 15,
   "floor_height": 0,
   "floor_state": {
     "Name": "minecraft:water"

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:magma_block"
+      "item": "minecraft:magma_block"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_magma.title"

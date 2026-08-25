@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:dark_oak_wood"
+      "item": "minecraft:dark_oak_wood"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_dark_oak_wood.title"

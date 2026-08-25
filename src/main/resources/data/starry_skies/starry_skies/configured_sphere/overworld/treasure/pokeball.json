@@ -30,7 +30,7 @@
         "Name": "minecraft:white_wool"
       }
     ],
-    "size": 9,
+    "size": 14,
 
     "decorators": {
       "starry_skies:treasure/spawn_eggs_center": 1.0

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:granite"
+      "item": "minecraft:granite"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_granite.title"

@@ -9,7 +9,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import org.jspecify.annotations.*;
+
 
 import java.util.*;
 import java.util.stream.*;
@@ -33,15 +33,15 @@ public abstract class PlacedSphere<SC extends SphereConfig> {
 	}
 	
 	public Optional<ResourceKey<ConfiguredSphere<?, ?>>> getRegistryKey(RegistryAccess registryManager) {
-		return registryManager.lookupOrThrow(StarryRegistryKeys.CONFIGURED_SPHERE).getResourceKey(this.configuredSphere);
+		return registryManager.registryOrThrow(StarryRegistryKeys.CONFIGURED_SPHERE).getResourceKey(this.configuredSphere);
 	}
 	
 	public Holder<ConfiguredSphere<?, ?>> getRegistryEntry(RegistryAccess registryManager) {
-		return registryManager.lookupOrThrow(StarryRegistryKeys.CONFIGURED_SPHERE).wrapAsHolder(this.configuredSphere);
+		return registryManager.registryOrThrow(StarryRegistryKeys.CONFIGURED_SPHERE).wrapAsHolder(this.configuredSphere);
 	}
 
-	public Identifier getID(RegistryAccess registryManager) {
-		Registry<ConfiguredSphere<?, ?>> registry = registryManager.lookupOrThrow(StarryRegistryKeys.CONFIGURED_SPHERE);
+	public ResourceLocation getID(RegistryAccess registryManager) {
+		Registry<ConfiguredSphere<?, ?>> registry = registryManager.registryOrThrow(StarryRegistryKeys.CONFIGURED_SPHERE);
 		return registry.getKey(this.configuredSphere);
 	}
 
@@ -61,7 +61,7 @@ public abstract class PlacedSphere<SC extends SphereConfig> {
 
 	public abstract String getDescription(RegistryAccess registryManager);
 
-	public boolean isInChunk(@NonNull ChunkPos chunkPos) {
+	public boolean isInChunk(ChunkPos chunkPos) {
 		int radius = getRadius();
 		int xMin = this.position.getX() - radius - 16;
 		int xMax = this.position.getX() + radius + 15;
@@ -85,7 +85,7 @@ public abstract class PlacedSphere<SC extends SphereConfig> {
 		);
 	}
 
-	public boolean isCenterInChunk(@NonNull ChunkPos chunkPos) {
+	public boolean isCenterInChunk(ChunkPos chunkPos) {
 		return (this.getPosition().getX() >= chunkPos.getMinBlockX()
 				&& this.getPosition().getX() <= chunkPos.getMinBlockX() + 15
 				&& this.getPosition().getZ() >= chunkPos.getMinBlockZ()
@@ -95,13 +95,12 @@ public abstract class PlacedSphere<SC extends SphereConfig> {
 	public void decorate(WorldGenLevel world, BlockPos origin, RandomSource random) {
 		if (!this.decorators.isEmpty()) {
 			for (Holder<ConfiguredSphereDecorator<?, ?>> decorator : this.decorators) {
-				StarrySkies.LOGGER.debug("Decorator: {}", decorator.getClass());
 				try {
 					decorator.value().generate(world, random, origin, this);
 				} catch (RuntimeException e) {
-					// Are we asking a region for a chunk out of bounds? ಠ_ಠ
+					StarrySkies.LOGGER.warn("Sphere decorator failed for {}", this.getDescription(world.registryAccess()), e);
+					// Are we asking a region for a chunk out of bounds?
 				}
-				StarrySkies.LOGGER.debug("Decorator finished");
 			}
 		}
 	}
@@ -126,7 +125,7 @@ public abstract class PlacedSphere<SC extends SphereConfig> {
 	
 	public void populateEntities(ChunkPos chunkPos, WorldGenLevel chunkRegion, WorldgenRandom chunkRandom) {
 		if (isCenterInChunk(chunkPos)) {
-			StarrySkies.LOGGER.debug("Populating entities for sphere in chunk x:{} z:{} (StartX:{} StartZ:{}) {}", chunkPos.x(), chunkPos.z(), chunkPos.getMinBlockX(), chunkPos.getMinBlockZ(), this.getDescription(chunkRegion.registryAccess()));
+			StarrySkies.LOGGER.debug("Populating entities for sphere in chunk x:{} z:{} (StartX:{} StartZ:{}) {}", chunkPos.x, chunkPos.z, chunkPos.getMinBlockX(), chunkPos.getMinBlockZ(), this.getDescription(chunkRegion.registryAccess()));
 			for (Tuple<EntityType<?>, Integer> spawnEntry : spawns) {
 
 				int xCord = chunkPos.getMinBlockX();
@@ -143,20 +142,20 @@ public abstract class PlacedSphere<SC extends SphereConfig> {
 					int height = Support.getLowerGroundBlock(chunkRegion, blockPos, minHeight) + 1;
 
 					if (height != 0) {
-						Entity entity = spawnEntry.getA().create(chunkRegion.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+						Entity entity = spawnEntry.getA().create(chunkRegion.getLevel());
 						if (entity != null) {
 							float width = entity.getBbWidth();
 							double xPos = Mth.clamp(startingX, (double) xCord + (double) width, (double) xCord + 16.0D - (double) width);
 							double zLength = Mth.clamp(startingZ, (double) zCord + (double) width, (double) zCord + 16.0D - (double) width);
 
 							try {
-								entity.snapTo(xPos, height, zLength, chunkRandom.nextFloat() * 360.0F, 0.0F);
+								entity.absMoveTo(xPos, height, zLength, chunkRandom.nextFloat() * 360.0F, 0.0F);
 								if (entity instanceof Mob mobentity) {
-									if (mobentity.checkSpawnRules(chunkRegion, EntitySpawnReason.CHUNK_GENERATION) && mobentity.checkSpawnObstruction(chunkRegion)) {
-										mobentity.finalizeSpawn(chunkRegion, chunkRegion.getCurrentDifficultyAt(mobentity.blockPosition()), EntitySpawnReason.CHUNK_GENERATION, null);
+									if (mobentity.checkSpawnRules(chunkRegion, MobSpawnType.CHUNK_GENERATION) && mobentity.checkSpawnObstruction(chunkRegion)) {
+										mobentity.finalizeSpawn(chunkRegion, chunkRegion.getCurrentDifficultyAt(mobentity.blockPosition()), MobSpawnType.CHUNK_GENERATION, null, null);
 										boolean success = chunkRegion.addFreshEntity(mobentity);
 										if (!success) {
-											return;
+											continue;
 										}
 									}
 								}

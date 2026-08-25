@@ -1,0 +1,39 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "starry_skies:overworld",
+      "generator": {
+        "type": "starry_skies:starry_skies",
+        "system_generator": "starry_skies:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "starry_skies:overworld"
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:the_void",
+          "lakes": false,
+          "features": false,
+          "layers": []
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:the_void",
+          "lakes": false,
+          "features": false,
+          "layers": []
+        }
+      }
+    }
+  }
+}

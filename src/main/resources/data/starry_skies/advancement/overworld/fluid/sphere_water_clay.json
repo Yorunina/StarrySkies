@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:clay"
+      "item": "minecraft:clay"
     },
     "title": {
       "translate": "advancements.starry_skies.sphere_clay.title"

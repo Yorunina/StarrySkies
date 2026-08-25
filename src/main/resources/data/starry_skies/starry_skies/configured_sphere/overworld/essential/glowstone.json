@@ -1,24 +1,28 @@
 {
-  "type": "starry_skies:simple",
-  "config": {
-    "block": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "minecraft:glowstone"
-      }
-    },
+    "type":  "starry_skies:simple",
+    "config":  {
+                   "block":  {
+                                 "type":  "minecraft:simple_state_provider",
+                                 "state":  {
+                                               "Name":  "minecraft:glowstone"
+                                           }
+                             },
+                   "size":  {
+                                "type":  "minecraft:uniform",
+                                "value":  {
+                                              "min_inclusive":  8,
+                                              "max_exclusive":  15
+                                          }
+                            },
+                   "decorators":  {
 
-    "size": {
-      "type": "minecraft:uniform",
-      "min_inclusive": 5,
-      "max_exclusive": 10
-    },
-    "decorators": {},
-    "spawns": [],
+                                  },
+                   "spawns":  [
 
-    "generation": {
-      "group": "starry_skies:overworld/essential",
-      "weight": 8.0
-    }
-  }
+                              ],
+                   "generation":  {
+                                      "group":  "starry_skies:overworld/essential",
+                                      "weight":  8.0
+                                  }
+               }
 }

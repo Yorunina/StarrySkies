@@ -1,29 +1,33 @@
 {
-  "type": "starry_skies:horizontal_stacked",
-  "config": {
-    "blocks": [
-      {
-        "Name": "minecraft:magenta_wool"
-      },
-      {
-        "Name": "minecraft:purple_wool"
-      },
-      {
-        "Name": "minecraft:blue_wool"
-      }
-    ],
+    "type":  "starry_skies:horizontal_stacked",
+    "config":  {
+                   "blocks":  [
+                                  {
+                                      "Name":  "minecraft:magenta_wool"
+                                  },
+                                  {
+                                      "Name":  "minecraft:purple_wool"
+                                  },
+                                  {
+                                      "Name":  "minecraft:blue_wool"
+                                  }
+                              ],
+                   "size":  {
+                                "type":  "minecraft:uniform",
+                                "value":  {
+                                              "min_inclusive":  8,
+                                              "max_exclusive":  24
+                                          }
+                            },
+                   "decorators":  {
 
-    "size": {
-      "type": "minecraft:uniform",
-      "min_inclusive": 5,
-      "max_exclusive": 16
-    },
+                                  },
+                   "spawns":  [
 
-    "decorators": {},
-    "spawns": [],
-    "generation": {
-      "weight": 0.1,
-      "group": "starry_skies:overworld/decorative"
-    }
-  }
+                              ],
+                   "generation":  {
+                                      "weight":  0.1,
+                                      "group":  "starry_skies:overworld/decorative"
+                                  }
+               }
 }

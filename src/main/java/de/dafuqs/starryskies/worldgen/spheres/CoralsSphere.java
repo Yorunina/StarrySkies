@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
@@ -62,15 +62,15 @@ public class CoralsSphere extends Sphere<CoralsSphere.Config> {
 		public static final Codec<CoralsSphere.Config> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
 				SphereConfig.CONFIG_CODEC.forGetter((config) -> config),
 				SphereStateProvider.CODEC.fieldOf("shell_block").forGetter((config) -> config.shellBlock),
-				IntProviders.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
-				ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("hole_in_bottom_chance").forGetter((config) -> config.holeInBottomChance)
+				IntProvider.POSITIVE_CODEC.fieldOf("shell_thickness").forGetter((config) -> config.shellThickness),
+				Codec.floatRange(0.0F, 1.0F).fieldOf("hole_in_bottom_chance").forGetter((config) -> config.holeInBottomChance)
 		).apply(instance, (sphereConfig, shellBlock, shellThickness, holeInBottomChance) -> new Config(sphereConfig.size, sphereConfig.decorators, sphereConfig.spawns, sphereConfig.generation, shellBlock, shellThickness, holeInBottomChance)));
 		
 		protected final SphereStateProvider shellBlock;
 		protected final IntProvider shellThickness;
 		protected final float holeInBottomChance;
 		
-		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, @Nullable Generation generation, SphereStateProvider shellBlock, IntProvider shellThickness, float holeInBottomChance) {
+		public Config(FloatProvider size, Map<Holder<ConfiguredSphereDecorator<?, ?>>, Float> decorators, List<SphereEntitySpawnDefinition> spawns, Generation generation, SphereStateProvider shellBlock, IntProvider shellThickness, float holeInBottomChance) {
 			super(size, decorators, spawns, generation);
 			this.shellBlock = shellBlock;
 			this.shellThickness = shellThickness;
@@ -93,8 +93,8 @@ public class CoralsSphere extends Sphere<CoralsSphere.Config> {
 		
 		@Override
 		public void generate(ChunkAccess chunk, WorldGenLevel level) {
-			int chunkX = chunk.getPos().x();
-			int chunkZ = chunk.getPos().z();
+			int chunkX = chunk.getPos().x;
+			int chunkZ = chunk.getPos().z;
 			random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
 			BlockPos spherePos = this.getPosition();
 			int x = spherePos.getX();
@@ -120,18 +120,18 @@ public class CoralsSphere extends Sphere<CoralsSphere.Config> {
 							if (rand < 2) {
 								BlockState coral = getRandomCoralBlock(random);
 								if (rand == 0 && chunk.getBlockState(currBlockPos.below()).getBlock() == Blocks.WATER) {
-									chunk.setBlockState(currBlockPos.below(), coral);
-									chunk.setBlockState(currBlockPos, getRandomWaterLoggableBlock(random));
+									chunk.setBlockState(currBlockPos.below(), coral, false);
+									chunk.setBlockState(currBlockPos, getRandomWaterLoggableBlock(random), false);
 								} else {
-									chunk.setBlockState(currBlockPos, coral);
+									chunk.setBlockState(currBlockPos, coral, false);
 								}
 							} else {
-								chunk.setBlockState(currBlockPos, WATER);
+								chunk.setBlockState(currBlockPos, WATER, false);
 							}
 						} else if (d <= (this.radius - this.shellRadius)) {
-							chunk.setBlockState(currBlockPos, WATER);
+							chunk.setBlockState(currBlockPos, WATER, false);
 						} else {
-							chunk.setBlockState(currBlockPos, this.shellBlock.getState(level, random, currBlockPos));
+							chunk.setBlockState(currBlockPos, this.shellBlock.getState(random, currBlockPos), false);
 						}
 					}
 				}

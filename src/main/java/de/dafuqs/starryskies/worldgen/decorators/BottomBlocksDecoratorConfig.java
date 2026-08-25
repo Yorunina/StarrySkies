@@ -17,7 +17,7 @@ public record BottomBlocksDecoratorConfig(Optional<BlockStateProvider> topState,
 					BlockStateProvider.CODEC.optionalFieldOf("top_block").forGetter(decorator -> decorator.topState),
 					BlockStateProvider.CODEC.fieldOf("block").forGetter(decorator -> decorator.state),
 					BlockStateProvider.CODEC.optionalFieldOf("bottom_block").forGetter(decorator -> decorator.bottomState),
-					IntProviders.codec(0, 8).fieldOf("height").forGetter(decorator -> decorator.height)
+					IntProvider.codec(0, 8).fieldOf("height").forGetter(decorator -> decorator.height)
 			).apply(instance, BottomBlocksDecoratorConfig::new));
 	
 }

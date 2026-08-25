@@ -2,22 +2,20 @@ package de.dafuqs.starryskies.worldgen;
 
 import com.mojang.serialization.*;
 import de.dafuqs.starryskies.registries.*;
+import de.dafuqs.starryskies.util.LazyCodec;
 import net.minecraft.core.*;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.*;
 
 public class ConfiguredSphere<S extends Sphere<SC>, SC extends SphereConfig> {
 	
-	public static final Codec<ConfiguredSphere<?, ?>> CODEC = StarryRegistries.SPHERE.byNameCodec().dispatch((configuredSphere) -> configuredSphere.sphere, Sphere::getCodec);
+	public static final Codec<ConfiguredSphere<?, ?>> CODEC = new LazyCodec<>(() -> StarryRegistries.SPHERE.get().getCodec().dispatch((configuredSphere) -> configuredSphere.sphere, (sphere) -> sphere.getCodec().codec()));
 
 	protected final S sphere;
 	protected final SC config;
@@ -43,7 +41,7 @@ public class ConfiguredSphere<S extends Sphere<SC>, SC extends SphereConfig> {
 		return config.selectSpawns(random);
 	}
 	
-	public SphereConfig.@Nullable Generation getGenerationGroup() {
+	public SphereConfig.Generation getGenerationGroup() {
 		return config.generation;
 	}
 	
