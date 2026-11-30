@@ -7,6 +7,6 @@ import net.minecraft.world.level.biome.Biome;
 
 public class StarryBiomeKeys {
 
-	public static final ResourceKey<Biome> OVERWORLD_KEY = ResourceKey.create(Registries.BIOME, StarrySkies.id("overworld"));
+	public static final ResourceKey<Biome> STARRY_KEY = ResourceKey.create(Registries.BIOME, StarrySkies.id("starry"));
 
 }

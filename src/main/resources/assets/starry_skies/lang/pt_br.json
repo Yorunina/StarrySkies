@@ -1,6 +1,6 @@
 {
   "dimension.starry_skies.starry": "Dimensão Estelar",
-  "biome.starry_skies.overworld": "Céu Estrelado",
+  "biome.starry_skies.starry": "Céu Estrelado",
   "commands.starry_skies.locate.sphere.success": "O %s mais próximo está em %s (%s blocos de distância)",
   "commands.starry_skies.locate.sphere.noop": "Não foi possível encontrar uma esfera em uma distância razoável",
   "commands.starry_skies.locate.sphere.not_found": "Não foi possível encontrar uma esfera do tipo \"%s\" em uma distância razoável"

@@ -5,7 +5,7 @@
     "system_generator": "starry_skies:overworld",
     "biome_source": {
       "type": "minecraft:fixed",
-      "biome": "starry_skies:overworld"
+      "biome": "starry_skies:starry"
     }
   }
 }
