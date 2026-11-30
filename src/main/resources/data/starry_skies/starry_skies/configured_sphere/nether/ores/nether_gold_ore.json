@@ -33,7 +33,7 @@
                               ],
                    "generation":  {
                                       "weight":  4.0,
-                                      "group":  "starry_skies:overworld/ores"
+                                      "group":  "starry_skies:starry/ores"
                                   }
                }
 }

@@ -28,7 +28,7 @@
                               ],
                    "generation":  {
                                       "weight":  1.5,
-                                      "group":  "starry_skies:overworld/dungeon"
+                                      "group":  "starry_skies:starry/dungeon"
                                   }
                }
 }

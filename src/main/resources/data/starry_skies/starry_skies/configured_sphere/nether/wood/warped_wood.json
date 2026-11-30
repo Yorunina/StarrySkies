@@ -53,7 +53,7 @@
                               ],
                    "generation":  {
                                       "weight":  10.0,
-                                      "group":  "starry_skies:overworld/wood"
+                                      "group":  "starry_skies:starry/wood"
                                   }
                }
 }

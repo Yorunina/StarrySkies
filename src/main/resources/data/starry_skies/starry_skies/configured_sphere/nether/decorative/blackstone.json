@@ -52,7 +52,7 @@
                               ],
                    "generation":  {
                                       "weight":  2.0,
-                                      "group":  "starry_skies:overworld/decorative"
+                                      "group":  "starry_skies:starry/decorative"
                                   }
                }
 }

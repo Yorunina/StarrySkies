@@ -1,0 +1,33 @@
+{
+    "type":  "starry_skies:horizontal_stacked",
+    "config":  {
+                   "blocks":  [
+                                  {
+                                      "Name":  "minecraft:magenta_wool"
+                                  },
+                                  {
+                                      "Name":  "minecraft:purple_wool"
+                                  },
+                                  {
+                                      "Name":  "minecraft:blue_wool"
+                                  }
+                              ],
+                   "size":  {
+                                "type":  "minecraft:uniform",
+                                "value":  {
+                                              "min_inclusive":  8,
+                                              "max_exclusive":  24
+                                          }
+                            },
+                   "decorators":  {
+
+                                  },
+                   "spawns":  [
+
+                              ],
+                   "generation":  {
+                                      "weight":  0.1,
+                                      "group":  "starry_skies:starry/decorative"
+                                  }
+               }
+}
