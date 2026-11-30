@@ -10,7 +10,7 @@
     "coordinate_scale":  1.0,
     "ambient_light":  0.1,
     "logical_height":  256,
-    "effects":  "starry_skies:overworld",
+    "effects":  "starry_skies:starry",
     "infiniburn":  "#minecraft:infiniburn_overworld",
     "min_y":  0,
     "height":  256,

@@ -32,7 +32,7 @@ public class StarrySkiesClient {
 
 	@SubscribeEvent
 	public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
-		event.register(StarryDimensionKeys.STARRY_SKIES_DIMENSION_ID, new StarrySkyEffects());
+		event.register(StarryDimensionKeys.STARRY_DIMENSION_ID, new StarrySkyEffects());
 	}
 
 }

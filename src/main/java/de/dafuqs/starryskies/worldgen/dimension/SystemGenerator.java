@@ -178,7 +178,7 @@ public class SystemGenerator {
 			
 			WorldgenRandom systemRandom = getSystemRandom(systemPoint, seed);
 			
-			// Places a log/leaf planet at 16, 16 in the overworld etc.
+			// Places a log/leaf planet at 16, 16 in the starry dimension etc.
 			List<PlacedSphere<?>> defaultSpheres = getDefaultSpheres(systemGenerator, systemPointX, systemPointZ, systemRandom, level);
 			List<PlacedSphere<?>> spheresInSystem = new ArrayList<>(defaultSpheres);
 			

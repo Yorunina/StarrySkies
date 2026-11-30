@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 
 public class StarryDimensionKeys {
 
-	public static final ResourceLocation STARRY_SKIES_DIMENSION_ID = StarrySkies.id("overworld");
-	public static final ResourceKey<Level> OVERWORLD_KEY = ResourceKey.create(Registries.DIMENSION, STARRY_SKIES_DIMENSION_ID);
+	public static final ResourceLocation STARRY_DIMENSION_ID = StarrySkies.id("starry");
+	public static final ResourceKey<Level> STARRY_DIMENSION_KEY = ResourceKey.create(Registries.DIMENSION, STARRY_DIMENSION_ID);
 
 }

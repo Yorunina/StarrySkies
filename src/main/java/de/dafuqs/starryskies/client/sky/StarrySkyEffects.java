@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 /**
- * Dimension special effects for the starry overworld, rendering the custom skybox.
+ * Dimension special effects for the starry dimension, rendering the custom skybox.
  */
 public class StarrySkyEffects extends DimensionSpecialEffects {
 

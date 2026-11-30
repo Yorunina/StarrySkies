@@ -1,4 +1,5 @@
 {
+  "dimension.starry_skies.starry": "Starry Dimension",
   "biome.starry_skies.overworld": "Starry Sky",
   "starry_skies.configuration.locate_sphere_command_permission_level": "Required Permission Level for /starryskies_locate command",
   "starry_skies.configuration.generate_sphere_command_permission_level": "Required Permission Level for /starryskies_generate command",

@@ -1,5 +1,5 @@
 {
-  "type": "starry_skies:overworld",
+  "type": "starry_skies:starry",
   "generator": {
     "type": "starry_skies:starry_skies",
     "system_generator": "starry_skies:overworld",

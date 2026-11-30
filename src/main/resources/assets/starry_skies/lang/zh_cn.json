@@ -1,4 +1,5 @@
 {
+  "dimension.starry_skies.starry": "繁星维度",
   "biome.starry_skies.overworld": "繁星浩空",
   "commands.starry_skies.locate.sphere.success": "最近的星球 %s 在 %s （%s 个方块外）",
   "commands.starry_skies.locate.sphere.noop": "无法在附近找到星球",
