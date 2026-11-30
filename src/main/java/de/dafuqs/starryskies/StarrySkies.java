@@ -1,6 +1,5 @@
 package de.dafuqs.starryskies;
 
-import de.dafuqs.starryskies.advancements.StarryAdvancementCriteria;
 import de.dafuqs.starryskies.commands.ClosestSphereCommand;
 import de.dafuqs.starryskies.commands.GenerateSphereCommand;
 import de.dafuqs.starryskies.configs.StarrySkyConfig;
@@ -16,14 +15,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.PlayerList;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -36,7 +30,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Map;
-import java.util.Optional;
 
 @Mod(value = StarrySkies.MOD_ID)
 @Mod.EventBusSubscriber(modid = StarrySkies.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -47,11 +40,6 @@ public class StarrySkies {
 	
 	public static ResourceLocation id(String name) {
 		return new ResourceLocation(MOD_ID, name);
-	}
-	
-	public static boolean isStarryWorld(ServerLevel world) {
-		ChunkGenerator chunkGenerator = world.getChunkSource().getGenerator();
-		return chunkGenerator instanceof StarrySkyChunkGenerator;
 	}
 
 	public StarrySkies() {
@@ -74,33 +62,8 @@ public class StarrySkies {
 		Spheres.register(modBus);
 		StarryFeatures.register(modBus);
 		SphereDecorators.register(modBus);
-		StarryAdvancementCriteria.register(modBus);
 
 		LOGGER.info("Finished loading.");
-	}
-
-	private final static int ADVANCEMENT_CHECK_TICKS = 100;
-	private static int tickCounter;
-
-	@SubscribeEvent
-	public static void serverTick(TickEvent.ServerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END) {
-			return;
-		}
-		tickCounter++;
-		if (tickCounter % ADVANCEMENT_CHECK_TICKS == 0) {
-			tickCounter = 0;
-			PlayerList playerList = event.getServer().getPlayerList();
-			for (ServerPlayer serverPlayerEntity : playerList.getPlayers()) {
-				if (StarrySkies.isStarryWorld(serverPlayerEntity.serverLevel())) {
-					Optional<Support.SphereDistance> distance = Support.getClosestSphere(serverPlayerEntity.serverLevel(), serverPlayerEntity.blockPosition());
-					if (distance.isPresent() && (Math.sqrt(distance.get().squaredDistance)) < distance.get().sphere.getRadius() + 2) {
-						PlacedSphere<?> sphere = distance.get().sphere;
-						StarryAdvancementCriteria.SPHERE_DISCOVERED.trigger(serverPlayerEntity, sphere);
-					}
-				}
-			}
-		}
 	}
 
 	@SubscribeEvent
