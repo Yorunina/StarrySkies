@@ -21,13 +21,14 @@ public class StarrySkyBox {
 	public final ResourceLocation[] TEXTURES;
 
 	public StarrySkyBox() {
+		// 与 render() 中的旋转顺序一一对应：0=底面, 1=北, 2=南, 3=顶面, 4=东, 5=西
 		TEXTURES = new ResourceLocation[] {
+				StarrySkyBoxTextures.INSTANCE.DOWN,
 				StarrySkyBoxTextures.INSTANCE.NORTH,
 				StarrySkyBoxTextures.INSTANCE.SOUTH,
-				StarrySkyBoxTextures.INSTANCE.EAST,
-				StarrySkyBoxTextures.INSTANCE.WEST,
 				StarrySkyBoxTextures.INSTANCE.UP,
-				StarrySkyBoxTextures.INSTANCE.DOWN
+				StarrySkyBoxTextures.INSTANCE.EAST,
+				StarrySkyBoxTextures.INSTANCE.WEST
 		};
 	}
 
