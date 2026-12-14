@@ -16,7 +16,7 @@ public class SphereConfig {
 	
 	public static final MapCodec<SphereConfig> CONFIG_CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
 			FloatProvider.codec(1.0F, 96.0F).fieldOf("size").forGetter(sphereConfig -> sphereConfig.size),
-			Codec.unboundedMap(ConfiguredSphereDecorator.REGISTRY_CODEC, Codec.FLOAT).fieldOf("decorators").forGetter(sphereConfig -> sphereConfig.decorators),
+			new DecoratorMapCodec().fieldOf("decorators").forGetter(sphereConfig -> sphereConfig.decorators),
 			SphereEntitySpawnDefinition.CODEC.listOf().fieldOf("spawns").forGetter(sphereConfig -> sphereConfig.spawns),
 			Generation.CODEC.optionalFieldOf("generation").forGetter(sphereConfig -> Optional.ofNullable(sphereConfig.generation))
 	).apply(instance, (size, decorators, spawns, generation) -> new SphereConfig(size, decorators, spawns, generation.orElse(null))));
